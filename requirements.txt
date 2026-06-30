@@ -1,0 +1,22 @@
+# Web UI
+flask>=2.3.0
+
+# AI Analysis — OpenRouter (مدل‌های رایگان، API key از openrouter.ai)
+openai>=1.30.0
+
+# Web Search — DuckDuckGo (رایگان، بدون API key)
+duckduckgo-search>=6.0.0
+
+# Utilities
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Google Drive
+google-api-python-client>=2.100.0
+google-auth>=2.23.0
+google-auth-httplib2>=0.1.1
+
+# PDF Generation — Pure Python, no system dependencies
+reportlab>=4.0.0
+arabic-reshaper>=3.0.0
+python-bidi>=0.4.2

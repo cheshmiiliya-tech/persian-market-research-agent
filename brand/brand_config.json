@@ -1,0 +1,19 @@
+{
+  "brand_name": "Iliya Cheshmi",
+  "brand_name_fa": "ایلیا چشمی",
+  "tagline": "Building Intelligent Products",
+  "colors": {
+    "primary_purple":      "#6B33C6",
+    "primary_purple_rgb":  [0.42, 0.20, 0.78],
+    "dark_purple":         "#471F8A",
+    "dark_purple_rgb":     [0.28, 0.13, 0.54],
+    "light_purple":        "#9A6BEB",
+    "light_purple_rgb":    [0.60, 0.42, 0.90],
+    "white":               "#FFFFFF",
+    "dark_text":           "#333340"
+  },
+  "assets": {
+    "logo":            "brand/logo.png",
+    "brand_guidelines":"brand/brand_guidelines.png"
+  }
+}

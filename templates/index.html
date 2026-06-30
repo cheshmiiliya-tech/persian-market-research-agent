@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سیستم تحقیق بازار — ایلیا چشمی</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p:       #6B33C6;
+  --pd:      #471F8A;
+  --pl:      #9A6BEB;
+  --pxl:     #EDE5FB;
+  --pborder: #D4C4F5;
+  --text:    #1A1A2E;
+  --muted:   #6B6B8A;
+  --bg:      #F7F4FE;
+  --card:    #FFFFFF;
+  --green:   #2E7D32;
+  --red:     #C62828;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  direction:rtl;
+}
+
+/* ─── HEADER ─────────────────────────────────── */
+.hdr{
+  background:linear-gradient(135deg,var(--pd) 0%,var(--p) 100%);
+  padding:14px 32px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:0 4px 24px rgba(71,31,138,.35);
+  position:sticky;top:0;z-index:100;
+}
+.hdr-logo{height:44px;width:auto;object-fit:contain}
+.hdr-info h1{font-size:19px;font-weight:700;color:#fff;line-height:1.2}
+.hdr-info p{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px;letter-spacing:.3px}
+.hdr-badge{
+  margin-right:auto;
+  background:rgba(255,255,255,.15);
+  color:rgba(255,255,255,.9);
+  font-size:12px;font-weight:500;
+  padding:5px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.25);
+}
+
+/* ─── STEP BAR ────────────────────────────────── */
+.stepbar{
+  background:#fff;
+  border-bottom:1px solid var(--pborder);
+  padding:0 40px;
+  display:flex;
+  align-items:center;
+}
+.stp{
+  display:flex;align-items:center;gap:10px;
+  padding:15px 20px;flex:1;
+}
+.stp-n{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;
+  background:var(--pborder);color:var(--muted);
+  transition:all .3s;flex-shrink:0;
+}
+.stp-lbl{font-size:13px;color:var(--muted);font-weight:500}
+.stp.active .stp-n{background:var(--p);color:#fff;box-shadow:0 2px 10px rgba(107,51,198,.4)}
+.stp.active .stp-lbl{color:var(--p);font-weight:700}
+.stp.done .stp-n{background:var(--green);color:#fff}
+.stp.done .stp-lbl{color:var(--green)}
+.conn{flex:none;width:48px;height:2px;background:var(--pborder);transition:background .4s}
+.conn.done{background:var(--green)}
+
+/* ─── MAIN ────────────────────────────────────── */
+.wrap{max-width:880px;margin:36px auto;padding:0 24px 60px}
+
+/* ─── CARD ────────────────────────────────────── */
+.card{
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 6px 32px rgba(107,51,198,.09);
+  border:1px solid var(--pborder);
+  padding:40px;
+}
+.card-ttl{font-size:22px;font-weight:700;color:var(--pd);margin-bottom:6px}
+.card-sub{font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.6}
+
+/* ─── FORM ────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fg{display:flex;flex-direction:column;gap:8px}
+.fg.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600;color:var(--text)}
+.req{color:#E53935;margin-right:3px}
+.opt{font-size:11px;color:var(--muted);font-weight:400;margin-right:4px}
+input,select,textarea{
+  font-family:'Vazirmatn',Tahoma,sans-serif;font-size:15px;
+  padding:12px 16px;
+  border:1.5px solid var(--pborder);border-radius:10px;
+  outline:none;transition:border .2s,box-shadow .2s;
+  color:var(--text);background:var(--bg);direction:rtl;
+  width:100%;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--p);
+  box-shadow:0 0 0 3px rgba(107,51,198,.12);
+  background:#fff;
+}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+textarea{resize:vertical;min-height:84px}
+select{cursor:pointer}
+
+/* ─── BUTTONS ─────────────────────────────────── */
+.btn{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  font-size:15px;font-weight:600;
+  padding:13px 28px;border:none;border-radius:12px;
+  cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+  text-decoration:none;
+}
+.btn-p{
+  background:linear-gradient(135deg,var(--p),var(--pd));
+  color:#fff;box-shadow:0 4px 18px rgba(107,51,198,.3);
+}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 7px 26px rgba(107,51,198,.4)}
+.btn-p:active{transform:none}
+.btn-p:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-sec{background:var(--pxl);color:var(--pd)}
+.btn-sec:hover{background:var(--pborder)}
+.btn-g{
+  background:linear-gradient(135deg,#43A047,#2E7D32);
+  color:#fff;box-shadow:0 4px 16px rgba(46,125,50,.3);
+}
+.btn-g:hover{transform:translateY(-2px)}
+.form-foot{margin-top:32px}
+
+/* ─── PROGRESS ────────────────────────────────── */
+.ps-list{display:flex;flex-direction:column;gap:14px;margin-bottom:26px}
+.ps{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:12px;
+  background:var(--bg);border:1.5px solid var(--pborder);
+  transition:all .35s;
+}
+.ps.active{background:var(--pxl);border-color:var(--pl)}
+.ps.done{background:#E8F5E9;border-color:#A5D6A7}
+.ps.err{background:#FFEBEE;border-color:#EF9A9A}
+.ps-ico{font-size:22px;flex-shrink:0;width:28px;text-align:center}
+.ps-body{flex:1}
+.ps-ttl{font-size:14px;font-weight:600;color:var(--text)}
+.ps-hint{font-size:12px;color:var(--muted);margin-top:2px}
+.spin{
+  width:20px;height:20px;
+  border:2.5px solid var(--pl);border-top-color:var(--pd);
+  border-radius:50%;animation:spin .75s linear infinite;flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ─── LOG BOX ─────────────────────────────────── */
+.logbox{
+  background:#12102A;border-radius:12px;padding:18px 20px;
+  max-height:230px;overflow-y:auto;
+  font-family:'Courier New',monospace;direction:ltr;
+}
+.logbox::-webkit-scrollbar{width:5px}
+.logbox::-webkit-scrollbar-track{background:#1e1b3a}
+.logbox::-webkit-scrollbar-thumb{background:var(--p);border-radius:4px}
+.ll{font-size:12.5px;color:#7A7AC8;margin-bottom:4px;line-height:1.55}
+.ll.ok{color:#69F0AE}
+.ll.er{color:#FF5252}
+.ll.in{color:#82B1FF}
+
+/* ─── RESULT ──────────────────────────────────── */
+.res-hero{text-align:center;padding:12px 0 28px}
+.res-ico{font-size:60px}
+.res-hero h2{font-size:24px;font-weight:700;color:var(--pd);margin:14px 0 8px}
+.res-hero p{font-size:14px;color:var(--muted)}
+.res-file{
+  background:var(--pxl);border:1.5px solid var(--pl);
+  border-radius:14px;padding:18px 22px;
+  display:flex;align-items:center;gap:16px;margin:22px 0;
+}
+.res-file-ico{font-size:38px}
+.res-file h3{font-size:15px;font-weight:600;color:var(--pd)}
+.res-file p{font-size:12px;color:var(--muted);margin-top:3px}
+.res-acts{display:flex;gap:12px;flex-wrap:wrap}
+
+/* ─── SCREENS ─────────────────────────────────── */
+.scr{display:none}
+.scr.on{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── DIVIDER ─────────────────────────────────── */
+.divider{
+  display:flex;align-items:center;gap:12px;margin:28px 0;
+}
+.divider-line{flex:1;height:1px;background:var(--pborder)}
+.divider-txt{font-size:12px;color:var(--muted);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <img src="/brand-logo" alt="Iliya Cheshmi" class="hdr-logo" onerror="this.style.display='none'">
+  <div class="hdr-info">
+    <h1>سیستم هوشمند تحقیق بازار</h1>
+    <p>Building Intelligent Products — Iliya Cheshmi</p>
+  </div>
+  <div class="hdr-badge">Market Research AI</div>
+</header>
+
+<!-- STEP BAR -->
+<div class="stepbar">
+  <div class="stp active" id="stp1">
+    <div class="stp-n" id="sn1">۱</div>
+    <div class="stp-lbl">اطلاعات کسب‌وکار</div>
+  </div>
+  <div class="conn" id="c1"></div>
+  <div class="stp" id="stp2">
+    <div class="stp-n" id="sn2">۲</div>
+    <div class="stp-lbl">تحلیل و پردازش</div>
+  </div>
+  <div class="conn" id="c2"></div>
+  <div class="stp" id="stp3">
+    <div class="stp-n" id="sn3">۳</div>
+    <div class="stp-lbl">گزارش نهایی</div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="wrap">
+
+  <!-- ── FORM SCREEN ── -->
+  <div class="scr on" id="s-form">
+    <div class="card">
+      <h2 class="card-ttl">اطلاعات کسب‌وکار</h2>
+      <p class="card-sub">اطلاعات زیر را وارد کنید تا گزارش تحقیق بازار حرفه‌ای برای شما تهیه شود</p>
+
+      <form id="frm" onsubmit="submitForm(event)">
+        <div class="grid">
+
+          <div class="fg">
+            <label>نام کسب‌وکار <span class="req">*</span></label>
+            <input name="business_name" type="text"
+              placeholder="مثال: دیجی‌کالا، شیپور، اسنپ" required>
+          </div>
+
+          <div class="fg">
+            <label>صنعت / حوزه فعالیت <span class="req">*</span></label>
+            <input name="industry" type="text"
+              placeholder="مثال: فروشگاه اینترنتی، فین‌تک، آموزش" required>
+          </div>
+
+          <div class="fg full">
+            <label>محصول یا خدمت اصلی <span class="req">*</span></label>
+            <input name="main_product" type="text"
+              placeholder="مثال: خرید و فروش آنلاین کالا، اپلیکیشن تاکسی اینترنتی" required>
+          </div>
+
+          <div class="fg">
+            <label>بازار هدف جغرافیایی <span class="req">*</span></label>
+            <input name="target_geography" type="text"
+              placeholder="مثال: ایران، تهران، خاورمیانه" required>
+          </div>
+
+          <div class="fg">
+            <label>مرحله کسب‌وکار <span class="req">*</span></label>
+            <select name="business_stage" required>
+              <option value="">انتخاب کنید...</option>
+              <option value="ایده اولیه">ایده اولیه</option>
+              <option value="استارتاپ نوپا">استارتاپ نوپا (Early Stage)</option>
+              <option value="در حال رشد">در حال رشد (Growth)</option>
+              <option value="کسب‌وکار بالغ">کسب‌وکار بالغ (Mature)</option>
+            </select>
+          </div>
+
+          <div class="fg full">
+            <label>رقبای شناخته‌شده <span class="opt">(اختیاری)</span></label>
+            <input name="known_competitors" type="text"
+              placeholder="مثال: دیجی‌کالا، بامیلو — در صورت نبود خالی بگذارید">
+          </div>
+
+          <div class="fg full">
+            <label>هدف از این تحقیق <span class="req">*</span></label>
+            <textarea name="research_goal"
+              placeholder="مثال: می‌خواهم بازار هدف را شناسایی کنم، رقبا را بشناسم و استراتژی ورود به بازار طراحی کنم"
+              required></textarea>
+          </div>
+
+        </div>
+        <div class="form-foot">
+          <button type="submit" class="btn btn-p" id="sub-btn">
+            <span>شروع تحقیق بازار</span>
+            <span style="font-size:18px">←</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── PROGRESS SCREEN ── -->
+  <div class="scr" id="s-prog">
+    <div class="card">
+      <h2 class="card-ttl">در حال پردازش...</h2>
+      <p class="card-sub" id="prog-sub">لطفاً منتظر بمانید. این فرآیند ۲ تا ۵ دقیقه طول می‌کشد</p>
+
+      <div class="ps-list">
+        <div class="ps done" id="ps-gather">
+          <div class="ps-ico">✅</div>
+          <div class="ps-body">
+            <div class="ps-ttl">جمع‌آوری اطلاعات کسب‌وکار</div>
+            <div class="ps-hint">اطلاعات وارد شده ذخیره شد</div>
+          </div>
+        </div>
+
+        <div class="ps" id="ps-search">
+          <div class="ps-ico" id="ico-search">🔍</div>
+          <div class="ps-body">
+            <div class="ps-ttl">جستجوی وب</div>
+            <div class="ps-hint">جمع‌آوری داده‌های بازار از منابع اینترنتی با DuckDuckGo</div>
+          </div>
+          <div class="spin" id="sp-search" style="display:none"></div>
+        </div>
+
+        <div class="ps" id="ps-analyze">
+          <div class="ps-ico" id="ico-analyze">🤖</div>
+          <div class="ps-body">
+            <div class="ps-ttl">تحلیل هوش مصنوعی</div>
+            <div class="ps-hint">تحلیل بازار، رقبا، فرصت‌ها و تهدیدها با OpenRouter</div>
+          </div>
+          <div class="spin" id="sp-analyze" style="display:none"></div>
+        </div>
+
+        <div class="ps" id="ps-pdf">
+          <div class="ps-ico" id="ico-pdf">📄</div>
+          <div class="ps-body">
+            <div class="ps-ttl">تولید گزارش PDF</div>
+            <div class="ps-hint">ساخت گزارش حرفه‌ای با هویت بصری برند ایلیا چشمی</div>
+          </div>
+          <div class="spin" id="sp-pdf" style="display:none"></div>
+        </div>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-txt">گزارش پردازش</div>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="logbox" id="logbox">
+        <div class="ll in">▶ آماده‌سازی فرآیند...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULT SCREEN ── -->
+  <div class="scr" id="s-done">
+    <div class="card">
+      <div class="res-hero">
+        <div class="res-ico">🎉</div>
+        <h2>گزارش آماده است!</h2>
+        <p>تحلیل کامل بازار انجام شد. گزارش PDF را دانلود کنید.</p>
+      </div>
+
+      <div class="res-file">
+        <span class="res-file-ico">📑</span>
+        <div>
+          <h3 id="pdf-name">market_research.pdf</h3>
+          <p>گزارش تحلیل بازار — ایجادشده توسط سیستم هوشمند ایلیا چشمی</p>
+        </div>
+      </div>
+
+      <div class="res-acts">
+        <a href="/api/download" class="btn btn-g" download>
+          <span>⬇</span>
+          <span>دانلود PDF</span>
+        </a>
+        <button class="btn btn-sec" onclick="doReset()">
+          <span>+</span>
+          <span>تحقیق جدید</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ERROR SCREEN ── -->
+  <div class="scr" id="s-err">
+    <div class="card">
+      <div class="res-hero">
+        <div class="res-ico">❌</div>
+        <h2>خطا در پردازش</h2>
+        <p id="err-msg" style="color:var(--red)">خطایی رخ داد</p>
+      </div>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <div class="divider-txt">جزئیات خطا</div>
+        <div class="divider-line"></div>
+      </div>
+      <div class="logbox" id="err-logbox" style="max-height:160px"></div>
+
+      <div class="res-acts" style="margin-top:24px">
+        <button class="btn btn-p" onclick="doReset()">
+          <span>↺</span>
+          <span>تلاش مجدد</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let timer = null;
+let logLen = 0;
+
+const $ = id => document.getElementById(id);
+
+function show(id) {
+  ['form','prog','done','err'].forEach(s => $('s-'+s).classList.remove('on'));
+  $('s-'+id).classList.add('on');
+}
+
+function setSteps(n) {
+  const labels = ['۱','۲','۳'];
+  for (let i = 1; i <= 3; i++) {
+    const el = $('stp'+i);
+    el.classList.remove('active','done');
+    $('sn'+i).textContent = labels[i-1];
+  }
+  for (let i = 1; i < n; i++) {
+    $('stp'+i).classList.add('done');
+    $('sn'+i).textContent = '✓';
+    if (i < 3) { $('c'+i).classList.add('done'); }
+  }
+  $('stp'+n).classList.add('active');
+}
+
+function ps(id, state) {
+  const el = $('ps-'+id);
+  const ico = $('ico-'+id);
+  const sp = $('sp-'+id);
+  el.classList.remove('active','done','err');
+  if (!ico || !sp) return;
+  ico.style.display = '';
+  sp.style.display = 'none';
+  if (state === 'active') {
+    el.classList.add('active');
+    ico.style.display = 'none';
+    sp.style.display = 'block';
+  } else if (state === 'done') {
+    el.classList.add('done');
+    ico.textContent = '✅';
+  } else if (state === 'err') {
+    el.classList.add('err');
+    ico.textContent = '❌';
+  }
+}
+
+function addLog(box, lines, from) {
+  for (let i = from; i < lines.length; i++) {
+    const txt = lines[i];
+    const d = document.createElement('div');
+    d.className = 'll';
+    if (txt.includes('✅') || txt.includes('🎉')) d.classList.add('ok');
+    else if (txt.includes('❌') || txt.includes('⚠')) d.classList.add('er');
+    else if (txt.includes('▶') || txt.includes('در حال')) d.classList.add('in');
+    d.textContent = txt;
+    box.appendChild(d);
+  }
+  box.scrollTop = box.scrollHeight;
+  return lines.length;
+}
+
+function poll() {
+  fetch('/api/status')
+    .then(r => r.json())
+    .then(d => {
+      const box = $('logbox');
+      logLen = addLog(box, d.logs || [], logLen);
+
+      const step = d.current_step;
+      if (step === 'search')  { ps('search','active'); }
+      if (step === 'analyze') { ps('search','done'); ps('analyze','active'); }
+      if (step === 'pdf')     { ps('search','done'); ps('analyze','done'); ps('pdf','active'); }
+
+      if (d.status === 'done') {
+        clearInterval(timer);
+        ps('search','done'); ps('analyze','done'); ps('pdf','done');
+        setTimeout(() => {
+          $('pdf-name').textContent = d.pdf_name || 'market_research.pdf';
+          setSteps(3);
+          show('done');
+        }, 700);
+      }
+      if (d.status === 'error') {
+        clearInterval(timer);
+        if (step) ps(step,'err');
+        $('err-msg').textContent = d.error || 'خطای ناشناخته';
+        const eb = $('err-logbox');
+        eb.innerHTML = '';
+        addLog(eb, d.logs || [], 0);
+        show('err');
+      }
+    }).catch(()=>{});
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  const btn = $('sub-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span>در حال ارسال...</span>';
+
+  const fd = new FormData($('frm'));
+  const data = {};
+  fd.forEach((v,k) => data[k] = v.trim());
+
+  fetch('/api/start',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(data)
+  })
+  .then(r=>r.json())
+  .then(res => {
+    if (res.ok) {
+      logLen = 0;
+      $('logbox').innerHTML = '<div class="ll in">▶ شروع فرآیند...</div>';
+      ['search','analyze','pdf'].forEach(s => ps(s,'idle'));
+      setSteps(2);
+      show('prog');
+      timer = setInterval(poll, 2000);
+      poll();
+    } else {
+      alert('خطا: ' + (res.error || 'ناشناخته'));
+      btn.disabled = false;
+      btn.innerHTML = '<span>شروع تحقیق بازار</span><span style="font-size:18px">←</span>';
+    }
+  });
+}
+
+function doReset() {
+  fetch('/api/reset',{method:'POST'})
+    .then(()=>{
+      if (timer) clearInterval(timer);
+      logLen = 0;
+      $('frm').reset();
+      const btn = $('sub-btn');
+      btn.disabled = false;
+      btn.innerHTML = '<span>شروع تحقیق بازار</span><span style="font-size:18px">←</span>';
+      ['search','analyze','pdf'].forEach(s => {
+        const el = $('ps-'+s);
+        if (el) el.classList.remove('active','done','err');
+        const ic = $('ico-'+s);
+        if (ic) ic.style.display = '';
+        const sp = $('sp-'+s);
+        if (sp) sp.style.display = 'none';
+      });
+      setSteps(1);
+      show('form');
+    });
+}
+</script>
+</body>
+</html>

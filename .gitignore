@@ -1,0 +1,30 @@
+# Secrets
+.env
+credentials.json
+token.json
+
+# Temporary files
+.tmp/
+__pycache__/
+*.pyc
+*.pyo
+
+# Font cache (auto-downloaded)
+tools/assets/
+
+# Generated outputs (not tracked)
+Export/*.pdf
+Export/upload_manifest.json
+Export/last_pdf.txt
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
